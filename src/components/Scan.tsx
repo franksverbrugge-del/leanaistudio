@@ -1,7 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { HONEYPOT_FIELD } from "@/content/lead";
+import { company } from "@/content/site";
+import { submitLead } from "@/lib/submit-lead";
 
 /*
   Automatiseringsscan: vijf vragen, direct een top 3 met kansrijke automatiseringen.
@@ -123,6 +126,12 @@ export default function Scan() {
   const [systems, setSystems] = useState<string[]>([]);
   const [website, setWebsite] = useState("");
   const [sent, setSent] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const [sendError, setSendError] = useState("");
+  const startedAt = useRef(0);
+
+  useEffect(() => {
+    startedAt.current = Date.now();
+  }, []);
 
   const toggle = (list: string[], set: (v: string[]) => void, id: string) =>
     set(list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
@@ -223,23 +232,24 @@ export default function Scan() {
 
   async function send(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (sent === "sending") return;
     setSent("sending");
     const form = new FormData(e.currentTarget);
-    try {
-      const res = await fetch("/api/lead", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          type: "scan",
-          naam: String(form.get("naam") ?? ""),
-          email: String(form.get("email") ?? ""),
-          telefoon: String(form.get("telefoon") ?? ""),
-          bedrijfsnaam_extra: String(form.get("bedrijfsnaam_extra") ?? ""),
-          scan: summary,
-        }),
-      });
-      setSent(res.ok ? "done" : "error");
-    } catch {
+    const result = await submitLead(
+      {
+        type: "scan",
+        naam: String(form.get("naam") ?? ""),
+        email: String(form.get("email") ?? ""),
+        telefoon: String(form.get("telefoon") ?? ""),
+        [HONEYPOT_FIELD]: String(form.get(HONEYPOT_FIELD) ?? ""),
+        scan: summary,
+      },
+      startedAt.current,
+    );
+    if (result.ok) {
+      setSent("done");
+    } else {
+      setSendError([result.message, ...Object.values(result.fields)].join(" "));
       setSent("error");
     }
   }
@@ -316,7 +326,7 @@ export default function Scan() {
                 </label>
               </div>
               <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
-                <input name="bedrijfsnaam_extra" tabIndex={-1} autoComplete="off" />
+                <input name={HONEYPOT_FIELD} tabIndex={-1} autoComplete="off" />
               </div>
               <p className="text-xs text-muted">
                 Met je gegevens en je antwoorden nemen we alleen contact met je op over deze scan. Zie
@@ -324,7 +334,11 @@ export default function Scan() {
               </p>
               {sent === "error" && (
                 <p role="alert" className="text-sm text-red-800">
-                  Versturen lukte niet. Mail je vraag naar frank@leanaistudio.nl.
+                  {sendError} Probeer het nog eens, of mail je vraag naar{" "}
+                  <a href={`mailto:${company.email}`} className="font-semibold underline">
+                    {company.email}
+                  </a>
+                  .
                 </p>
               )}
               <button

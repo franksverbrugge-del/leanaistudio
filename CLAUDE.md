@@ -10,7 +10,7 @@ Belofte: "Meer aanvragen. Minder handwerk." Gebouwd met AI, gecontroleerd door F
 ## Tech Stack
 - Next.js 16 (App Router), TypeScript, Tailwind CSS 4
 - Supabase (CMS-beheer onder /admin, tabel `leads` voor aanvragen)
-- Resend voor e-mailmeldingen (env `RESEND_API_KEY`, optioneel `LEAD_TO_EMAIL`, `LEAD_FROM_EMAIL`)
+- Resend voor e-mailmeldingen (env `RESEND_API_KEY`, `NOTIFICATION_EMAIL` kommagescheiden; afzender vast noreply@leanaistudio.nl)
 - Hosting op Vercel; push naar `main` = live, andere branches = preview
 
 ## Sitestructuur
@@ -18,6 +18,7 @@ Belofte: "Meer aanvragen. Minder handwerk." Gebouwd met AI, gecontroleerd door F
 - Diensten: `/website-laten-maken`, `/website-vernieuwen`, `/webapplicatie-laten-maken`, `/ai-automatisering` (+ `/ai-automatisering/[slug]`), `/beheer-en-onderhoud`
 - `/werkwijze`, `/prijzen`, `/cases` (+ `/cases/[slug]`), `/kennisbank` (+ `/kennisbank/[slug]`), `/over`
 - Conversie: `/contact`, `/websitecheck`, `/automatiseringsscan` (formulieren posten naar `/api/lead`)
+- Aanvragen: `src/app/api/lead/route.ts` (controles, spamfilters, rate limit), `src/lib/lead-validation.ts`, `src/lib/lead-email.ts` (mailtemplate), keuzelijsten in `src/content/lead.ts`
 - `/privacy`, `/voorwaarden`
 
 ## Waar staat wat
