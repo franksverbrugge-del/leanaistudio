@@ -47,7 +47,7 @@ export const founders: Founder[] = [
     photo:
       "https://rcovsiiqljrktfumpdzd.supabase.co/storage/v1/object/public/media/KO.jpg",
     email: "kevin@leanaistudio.nl",
-    phone: "+31 6 29566643",
+    phone: "", // tijdelijk verborgen, was +31 6 29566643
     linkedin: "https://www.linkedin.com/in/kevinvanoosteren/",
     bio: "Kevin is managing director van Reshift Performance, het bedrijf achter Kieskeurig.nl, ID.nl en Review.nl. Daarnaast doet hij business development bij Oncore.ai en zit hij in de Raad van Toezicht van GS1 Nederland. Bij Lean AI Studio vertaalt hij bedrijfsvragen naar oplossingen die echt gebruikt worden: van SEO tot AI-automatisering.",
   },
