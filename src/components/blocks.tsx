@@ -99,10 +99,22 @@ export function Faq({
               {title}
             </h2>
             <p className="mt-4 text-muted">
-              Staat je vraag er niet bij? Bel{" "}
-              <a href={company.phoneHref} className="text-ink underline underline-offset-4">
-                {company.phone}
-              </a>
+              Staat je vraag er niet bij?{" "}
+              {company.phone ? (
+                <>
+                  Bel{" "}
+                  <a href={company.phoneHref} className="text-ink underline underline-offset-4">
+                    {company.phone}
+                  </a>
+                </>
+              ) : (
+                <>
+                  Mail{" "}
+                  <a href={`mailto:${company.email}`} className="text-ink underline underline-offset-4">
+                    {company.email}
+                  </a>
+                </>
+              )}
               .
             </p>
           </div>
@@ -151,12 +163,14 @@ export function CtaBlock({
               <ButtonLink href="/contact" variant="light">
                 Plan een gesprek <Arrow />
               </ButtonLink>
-              <a
-                href={company.phoneHref}
-                className="inline-flex items-center rounded-lg border border-white/30 px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-white"
-              >
-                Bel {company.phone}
-              </a>
+              {company.phone && (
+                <a
+                  href={company.phoneHref}
+                  className="inline-flex items-center rounded-lg border border-white/30 px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-white"
+                >
+                  Bel {company.phone}
+                </a>
+              )}
             </div>
           </div>
           <div className="flex gap-6">

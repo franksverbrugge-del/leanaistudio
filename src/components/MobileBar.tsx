@@ -12,6 +12,7 @@ export default function MobileBar() {
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/95 px-4 py-3 backdrop-blur-md lg:hidden">
       <div className="flex gap-3">
+        {company.phone && (
         <a
           href={company.phoneHref}
           className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-line-strong bg-surface py-3 text-sm font-semibold text-ink"
@@ -24,6 +25,7 @@ export default function MobileBar() {
           </svg>
           Bel ons
         </a>
+        )}
         <Link
           href="/contact"
           className="flex flex-[1.4] items-center justify-center rounded-lg bg-accent py-3 text-sm font-semibold text-white"

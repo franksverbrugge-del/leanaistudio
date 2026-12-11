@@ -83,9 +83,11 @@ export default function OverPage() {
                   <a href={`mailto:${f.email}`} className="text-ink-soft hover:text-ink">
                     {f.email}
                   </a>
-                  <a href={`tel:${f.phone.replace(/\s/g, "")}`} className="text-ink-soft hover:text-ink">
-                    {f.phone}
-                  </a>
+                  {f.phone && (
+                    <a href={`tel:${f.phone.replace(/\s/g, "")}`} className="text-ink-soft hover:text-ink">
+                      {f.phone}
+                    </a>
+                  )}
                 </div>
               </div>
             </article>

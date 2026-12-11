@@ -11,8 +11,9 @@ export const company = {
   kvk: "99909375",
   vat: "NL869183035B01",
   email: "frank@leanaistudio.nl",
-  phone: "+31 6 57999556",
-  phoneHref: "tel:+31657999556",
+  // Telefoonnummer tijdelijk van de site gehaald (was +31 6 57999556). Leeg = nergens getoond.
+  phone: "",
+  phoneHref: "",
   linkedin: "https://www.linkedin.com/company/lean-ai-studio",
 };
 
@@ -35,7 +36,7 @@ export const founders: Founder[] = [
     photo:
       "https://rcovsiiqljrktfumpdzd.supabase.co/storage/v1/object/public/media/FV.jpg",
     email: "frank@leanaistudio.nl",
-    phone: "+31 6 57999556",
+    phone: "", // tijdelijk verborgen, was +31 6 57999556
     linkedin: "https://www.linkedin.com/in/fverbrugge/",
     bio: "Frank is manager van Review.nl bij Reshift Digital en werkt al meer dan tien jaar in de Nederlandse digitale media. Bij Lean AI Studio ontwerpt en bouwt hij: van de structuur van een website tot de koppelingen en automatiseringen erachter. Hij controleert en test alles wat de deur uitgaat.",
   },

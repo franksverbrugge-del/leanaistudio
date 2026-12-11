@@ -21,7 +21,6 @@ export const privacy: LegalDoc = {
         "KvK-nummer: 99909375",
         "Btw-nummer: NL869183035B01",
         "E-mail: frank@leanaistudio.nl",
-        "Telefoon: +31 6 57999556",
       ],
     },
     {
@@ -56,7 +55,7 @@ export const privacy: LegalDoc = {
     },
     {
       type: "p",
-      text: "Klik je op ons e-mailadres of telefoonnummer, dan opent je eigen mailprogramma of telefoon. Wat je ons dan stuurt, verwerken we op dezelfde manier als een bericht via het contactformulier.",
+      text: "Klik je op ons e-mailadres, dan opent je eigen mailprogramma. Wat je ons dan stuurt, verwerken we op dezelfde manier als een bericht via het contactformulier.",
     },
 
     { type: "h2", text: "Waarvoor en op welke grondslag" },
@@ -183,7 +182,7 @@ export const privacy: LegalDoc = {
     { type: "h2", text: "Contact" },
     {
       type: "p",
-      text: "Heb je een vraag over deze privacyverklaring of over je gegevens? Mail naar frank@leanaistudio.nl of bel +31 6 57999556.",
+      text: "Heb je een vraag over deze privacyverklaring of over je gegevens? Mail naar frank@leanaistudio.nl.",
     },
   ],
 };

@@ -56,7 +56,7 @@ const organization = {
       url: SITE_URL,
       logo: `${SITE_URL}/favicon.svg`,
       email: company.email,
-      telephone: company.phone,
+      ...(company.phone ? { telephone: company.phone } : {}),
       vatID: company.vat,
       address: {
         "@type": "PostalAddress",

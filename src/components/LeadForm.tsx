@@ -196,8 +196,8 @@ export default function LeadForm({ variant = "contact" }: { variant?: Variant })
           {errorMessage} Probeer het nog eens, of mail direct naar{" "}
           <a href={`mailto:${company.email}`} className="font-semibold underline">
             {company.email}
-          </a>{" "}
-          of bel {company.phone}.
+          </a>
+          {company.phone ? ` of bel ${company.phone}` : ""}.
         </p>
       )}
 

@@ -45,12 +45,14 @@ export default function Footer() {
               gecontroleerd door ons.
             </p>
             <div className="mt-6 space-y-1 text-sm">
-              <a
-                href={company.phoneHref}
-                className="block text-white/90 hover:text-white"
-              >
-                {company.phone}
-              </a>
+              {company.phone && (
+                <a
+                  href={company.phoneHref}
+                  className="block text-white/90 hover:text-white"
+                >
+                  {company.phone}
+                </a>
+              )}
               <a
                 href={`mailto:${company.email}`}
                 className="block text-white/90 hover:text-white"

@@ -52,10 +52,14 @@ export default function ContactPage() {
                   <div className="text-sm">
                     <p className="font-semibold text-ink">{f.name}</p>
                     <p className="text-muted">
-                      <a href={`tel:${f.phone.replace(/\s/g, "")}`} className="hover:text-ink">
-                        {f.phone}
-                      </a>
-                      {" · "}
+                      {f.phone && (
+                        <>
+                          <a href={`tel:${f.phone.replace(/\s/g, "")}`} className="hover:text-ink">
+                            {f.phone}
+                          </a>
+                          {" · "}
+                        </>
+                      )}
                       <a href={`mailto:${f.email}`} className="hover:text-ink">
                         {f.email}
                       </a>
